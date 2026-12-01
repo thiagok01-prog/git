@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action = "" method = "GET">
+    <form action ="" method = "GET">
         <label for="numero">Numero:</label>
         <input type="number" name="numero" >
         <input type="submit">

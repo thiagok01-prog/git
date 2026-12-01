@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
-    <form action = "" method = "GET">
-        <label for="numero">Numero:</label>
-        <input type="number" name="numero">
-        <input type="submit">
-</form>
-<?php
+    <form action="" method="GET">
+        <label for="numero">Número:</label>
+        <input type="number" name="numero" id="numero" required>
+        <input type="submit" value="Gerar Tabuada">
+    </form>
 
-if(!isset($_GET['numero'])){
-    exit();
+    <?php
+    if (isset($_GET['numero']) && $_GET['numero'] !== '') {
+        $numero = (int) $_GET['numero'];
+
+        function tabuada($n) {
+            echo "<h3>Tabuada do $n:</h3>";
+            echo "<ul>";
+            for ($i = 1; $i <= 10; $i++) {
+                $resultado = $i * $n;
+                echo "<li>$n x $i = $resultado</li>";
+            }
+            echo "</ul>";
+        }
+
+        tabuada($numero);
     }
-    $numero=$_GET['numero'];
-
-function tabuada($n){
-    for($i = 1; $i<=10; $i++){ ?>
-    <li> <?php echo $i."*".$n."=". $i * $n; ?></li>}
-}
-
-tabuada ($numero);
+    ?>
 </body>
 </html>
